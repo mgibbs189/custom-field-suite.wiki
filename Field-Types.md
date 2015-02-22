@@ -23,23 +23,53 @@ Returns: (string) The formatted HTML content
 # Date
 Generates a single-line text field with a built-in datepicker widget
 
+Returns: (string) The date, in `YYYY-MM-DD HH:MM:SS` format
+
 # Color
 Generates a text field with a built-in color picker widget
+
+Returns: (string) A HEX color value
 
 # True / False
 Generates a single checkbox, with optional descriptive text beside it
 
+* **Message**: (optional) Descriptive text beside the checkbox
+
+Returns: (int) 1 or 0
+
 # Select
 Generates either a single select dropdown, or a multi-select input field
+
+* **Choices**: A list of dropdown options, one per line. For each line, you can optionally use `value : label`. Use `{empty}` for an empty value.
+* **Select multiple values?**: Check this box to allow for the selection of multiple values
+
+Returns: (array) An array of selected values (or an empty array)
 
 # File Upload
 Generates a file upload field, using the native WordPress uploader
 
+* **Return Value**: Return either the file URL (default) or attachment ID
+
+Returns: (mixed) Either the file URL or attachment ID
+
 # User
 Generates a widget for selecting users. It includes drag-n-drop ordering capabilities.
+
+Returns: (array) An array of user IDs
 
 # Relationship
 Generates a widget for selecting other post type items. It includes drag-n-drop ordering capabilities.
 
+* **Post Types**: (optional) Limit the list to the chosen post types
+* **Limits**: (optional) Require a min and/or max number of selected items
+
+Returns: (array) An array of post IDs
+
 # Loop
 A loop field lets you create repeatable fields. E.g. a file upload field could be placed into a loop to create a gallery.
+
+* **Row Display**: Whether to expand the row values by default
+* **Row Label**: (optional) Override the "Loop Row" header text. You can also dynamically populate the row label with field values. If you have a text field named "first_name", enter {first_name} to use the field value as the row label.
+* **Button Label**: (optional) Override the "Add Row" button text
+
+Returns: (array) An array of associative data arrays
